@@ -40,10 +40,10 @@ function abreHero(){passo(1);fluir(1,0);requestAnimationFrame(()=>requestAnimati
 if(!ab)return abreHero();if(matchMedia('(prefers-reduced-motion: reduce)').matches||scrollY>innerHeight){ab.remove();return abreHero()}
 cam(1);document.documentElement.classList.add('abrindo');
 const poe=()=>{const r=ib.getBoundingClientRect();q.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';return r};let R=poe();addEventListener('resize',()=>{R=poe()});
-const url=getComputedStyle(document.querySelector('.pc .mag.foto')).backgroundImage.slice(5,-2);let real=0,feito=0;const t0=performance.now(),MIN=1500;
+const url=getComputedStyle(document.querySelector('.pc .mag.foto')).backgroundImage.slice(5,-2);let real=0,feito=0;const t0=performance.now(),MIN=900;
 fetch(url).then(async r=>{const tot=+r.headers.get('content-length')||0;if(!r.body||!tot){await r.blob();return}const rd=r.body.getReader();let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;real=Math.min(1,n/tot)}}).catch(()=>{}).then(()=>{const im=new Image();im.src=url;return im.decode?im.decode().catch(()=>{}):0}).then(()=>{real=1});
-setTimeout(()=>{real=1},4500);let k=0;
-const f=now=>{const alvo=Math.min(real,(now-t0)/MIN);k=Math.min(alvo,k+Math.max((alvo-k)*.12,.009));const x=k*innerWidth;ab.style.setProperty('--sx',x+'px');q.style.setProperty('--cx',Math.max(0,x-R.left)+'px');N.textContent=String(Math.round(k*100)).padStart(3,'0');if(k<1)return requestAnimationFrame(f);
+setTimeout(()=>{real=1},2500);let k=0;
+const f=now=>{const alvo=Math.min(real,(now-t0)/MIN);k=Math.min(alvo,k+Math.max((alvo-k)*.2,.016));const x=k*innerWidth;ab.style.setProperty('--sx',x+'px');q.style.setProperty('--cx',Math.max(0,x-R.left)+'px');N.textContent=String(Math.round(k*100)).padStart(3,'0');if(k<1)return requestAnimationFrame(f);
 setTimeout(()=>{ab.classList.add('fim');document.documentElement.classList.remove('abrindo');abreHero()},250);setTimeout(()=>ab.remove(),1300)};requestAnimationFrame(f)})();
 const cena=document.getElementById('cena');let pend=0;let nav=0;document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){nav=1;document.documentElement.style.scrollSnapType='none'}});addEventListener('scrollend',()=>{if(nav){nav=0;ima()}});
 const ima=()=>{if(nav)return;document.documentElement.style.scrollSnapType=scrollY<cena.offsetTop+3*innerHeight+2?'y mandatory':'y proximity'};ima();const troca=document.getElementById('troca'),d6=document.getElementById('d6'),d5w=document.querySelector('#d5 .wrap');
